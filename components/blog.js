@@ -1,0 +1,546 @@
+"use client"
+
+import React from "react";
+import Head from "next/head"
+import Script from "next/script";
+
+export default function BlogPage() {
+  return (
+
+    <>
+
+<Head>
+  
+  <title>Pacific - Free Bootstrap 4 Template by Colorlib</title>
+  <meta charSet="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+  <link
+    href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Arizonia&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+  />
+  <link rel="stylesheet" href="css/animate.css" />
+  <link rel="stylesheet" href="css/owl.carousel.min.css" />
+  <link rel="stylesheet" href="css/owl.theme.default.min.css" />
+  <link rel="stylesheet" href="css/magnific-popup.css" />
+  <link rel="stylesheet" href="css/bootstrap-datepicker.css" />
+  <link rel="stylesheet" href="css/jquery.timepicker.css" />
+  <link rel="stylesheet" href="css/flaticon.css" />
+  <link rel="stylesheet" href="css/style.css" />
+
+
+  </Head>
+  <nav
+    className="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light"
+    id="ftco-navbar"
+  >
+    <div className="container">
+      <a className="navbar-brand" href="index.html">
+        Pacific<span>Travel Agency</span>
+      </a>
+      <button
+        className="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#ftco-nav"
+        aria-controls="ftco-nav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span className="oi oi-menu" /> Menu
+      </button>
+      <div className="collapse navbar-collapse" id="ftco-nav">
+        <ul className="navbar-nav ml-auto">
+          <li className="nav-item">
+            <a href="index.html" className="nav-link">
+              Home
+            </a>
+          </li>
+          <li className="nav-item">
+            <a href="about.html" className="nav-link">
+              About
+            </a>
+          </li>
+          <li className="nav-item">
+            <a href="destination.html" className="nav-link">
+              Destination
+            </a>
+          </li>
+          <li className="nav-item">
+            <a href="hotel.html" className="nav-link">
+              Hotel
+            </a>
+          </li>
+          <li className="nav-item active">
+            <a href="blog.html" className="nav-link">
+              Blog
+            </a>
+          </li>
+          <li className="nav-item">
+            <a href="contact.html" className="nav-link">
+              Contact
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  {/* END nav */}
+  <section
+    className="hero-wrap hero-wrap-2 js-fullheight"
+    style={{ backgroundImage: 'url("images/bg_1.jpg")' }}
+  >
+    <div className="overlay" />
+    <div className="container">
+      <div className="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
+        <div className="col-md-9 ftco-animate pb-5 text-center">
+          <p className="breadcrumbs">
+            <span className="mr-2">
+              <a href="index.html">
+                Home <i className="fa fa-chevron-right" />
+              </a>
+            </span>{" "}
+            <span>
+              Blog <i className="fa fa-chevron-right" />
+            </span>
+          </p>
+          <h1 className="mb-0 bread">Blog</h1>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section className="ftco-section">
+    <div className="container">
+      <div className="row d-flex">
+        <div className="col-md-4 d-flex ftco-animate">
+          <div className="blog-entry justify-content-end">
+            <a
+              href="blog-single.html"
+              className="block-20"
+              style={{ backgroundImage: 'url("images/image_1.jpg")' }}
+            ></a>
+            <div className="text">
+              <div className="d-flex align-items-center mb-4 topp">
+                <div className="one">
+                  <span className="day">11</span>
+                </div>
+                <div className="two">
+                  <span className="yr">2020</span>
+                  <span className="mos">September</span>
+                </div>
+              </div>
+              <h3 className="heading">
+                <a href="#">Most Popular Place In This World</a>
+              </h3>
+              <p>
+                A small river named Duden flows by their place and supplies it
+                with the necessary regelialia.
+              </p>
+              <p>
+                <a href="#" className="btn btn-primary">
+                  Read more
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4 d-flex ftco-animate">
+          <div className="blog-entry justify-content-end">
+            <a
+              href="blog-single.html"
+              className="block-20"
+              style={{ backgroundImage: 'url("images/image_2.jpg")' }}
+            ></a>
+            <div className="text">
+              <div className="d-flex align-items-center mb-4 topp">
+                <div className="one">
+                  <span className="day">11</span>
+                </div>
+                <div className="two">
+                  <span className="yr">2020</span>
+                  <span className="mos">September</span>
+                </div>
+              </div>
+              <h3 className="heading">
+                <a href="#">Most Popular Place In This World</a>
+              </h3>
+              <p>
+                A small river named Duden flows by their place and supplies it
+                with the necessary regelialia.
+              </p>
+              <p>
+                <a href="#" className="btn btn-primary">
+                  Read more
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4 d-flex ftco-animate">
+          <div className="blog-entry">
+            <a
+              href="blog-single.html"
+              className="block-20"
+              style={{ backgroundImage: 'url("images/image_3.jpg")' }}
+            ></a>
+            <div className="text">
+              <div className="d-flex align-items-center mb-4 topp">
+                <div className="one">
+                  <span className="day">11</span>
+                </div>
+                <div className="two">
+                  <span className="yr">2020</span>
+                  <span className="mos">September</span>
+                </div>
+              </div>
+              <h3 className="heading">
+                <a href="#">Most Popular Place In This World</a>
+              </h3>
+              <p>
+                A small river named Duden flows by their place and supplies it
+                with the necessary regelialia.
+              </p>
+              <p>
+                <a href="#" className="btn btn-primary">
+                  Read more
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4 d-flex ftco-animate">
+          <div className="blog-entry">
+            <a
+              href="blog-single.html"
+              className="block-20"
+              style={{ backgroundImage: 'url("images/image_4.jpg")' }}
+            ></a>
+            <div className="text">
+              <div className="d-flex align-items-center mb-4 topp">
+                <div className="one">
+                  <span className="day">11</span>
+                </div>
+                <div className="two">
+                  <span className="yr">2020</span>
+                  <span className="mos">September</span>
+                </div>
+              </div>
+              <h3 className="heading">
+                <a href="#">Most Popular Place In This World</a>
+              </h3>
+              <p>
+                A small river named Duden flows by their place and supplies it
+                with the necessary regelialia.
+              </p>
+              <p>
+                <a href="#" className="btn btn-primary">
+                  Read more
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4 d-flex ftco-animate">
+          <div className="blog-entry">
+            <a
+              href="blog-single.html"
+              className="block-20"
+              style={{ backgroundImage: 'url("images/image_5.jpg")' }}
+            ></a>
+            <div className="text">
+              <div className="d-flex align-items-center mb-4 topp">
+                <div className="one">
+                  <span className="day">11</span>
+                </div>
+                <div className="two">
+                  <span className="yr">2020</span>
+                  <span className="mos">September</span>
+                </div>
+              </div>
+              <h3 className="heading">
+                <a href="#">Most Popular Place In This World</a>
+              </h3>
+              <p>
+                A small river named Duden flows by their place and supplies it
+                with the necessary regelialia.
+              </p>
+              <p>
+                <a href="#" className="btn btn-primary">
+                  Read more
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4 d-flex ftco-animate">
+          <div className="blog-entry">
+            <a
+              href="blog-single.html"
+              className="block-20"
+              style={{ backgroundImage: 'url("images/image_6.jpg")' }}
+            ></a>
+            <div className="text">
+              <div className="d-flex align-items-center mb-4 topp">
+                <div className="one">
+                  <span className="day">11</span>
+                </div>
+                <div className="two">
+                  <span className="yr">2020</span>
+                  <span className="mos">September</span>
+                </div>
+              </div>
+              <h3 className="heading">
+                <a href="#">Most Popular Place In This World</a>
+              </h3>
+              <p>
+                A small river named Duden flows by their place and supplies it
+                with the necessary regelialia.
+              </p>
+              <p>
+                <a href="#" className="btn btn-primary">
+                  Read more
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="row mt-5">
+        <div className="col text-center">
+          <div className="block-27">
+            <ul>
+              <li>
+                <a href="#">&lt;</a>
+              </li>
+              <li className="active">
+                <span>1</span>
+              </li>
+              <li>
+                <a href="#">2</a>
+              </li>
+              <li>
+                <a href="#">3</a>
+              </li>
+              <li>
+                <a href="#">4</a>
+              </li>
+              <li>
+                <a href="#">5</a>
+              </li>
+              <li>
+                <a href="#">&gt;</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section className="ftco-intro ftco-section ftco-no-pt">
+    <div className="container">
+      <div className="row justify-content-center">
+        <div className="col-md-12 text-center">
+          <div
+            className="img"
+            style={{ backgroundImage: "url(images/bg_2.jpg)" }}
+          >
+            <div className="overlay" />
+            <h2>We Are Pacific A Travel Agency</h2>
+            <p>
+              We can manage your dream building A small river named Duden flows
+              by their place
+            </p>
+            <p className="mb-0">
+              <a href="#" className="btn btn-primary px-4 py-3">
+                Ask For A Quote
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer
+    className="ftco-footer bg-bottom ftco-no-pt"
+    style={{ backgroundImage: "url(images/bg_3.jpg)" }}
+  >
+    <div className="container">
+      <div className="row mb-5">
+        <div className="col-md pt-5">
+          <div className="ftco-footer-widget pt-md-5 mb-4">
+            <h2 className="ftco-heading-2">About</h2>
+            <p>
+              Far far away, behind the word mountains, far from the countries
+              Vokalia and Consonantia, there live the blind texts.
+            </p>
+            <ul className="ftco-footer-social list-unstyled float-md-left float-lft">
+              <li className="ftco-animate">
+                <a href="#">
+                  <span className="fa fa-twitter" />
+                </a>
+              </li>
+              <li className="ftco-animate">
+                <a href="#">
+                  <span className="fa fa-facebook" />
+                </a>
+              </li>
+              <li className="ftco-animate">
+                <a href="#">
+                  <span className="fa fa-instagram" />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="col-md pt-5 border-left">
+          <div className="ftco-footer-widget pt-md-5 mb-4 ml-md-5">
+            <h2 className="ftco-heading-2">Infromation</h2>
+            <ul className="list-unstyled">
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Online Enquiry
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  General Enquiries
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Booking Conditions
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Privacy and Policy
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Refund Policy
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Call Us
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="col-md pt-5 border-left">
+          <div className="ftco-footer-widget pt-md-5 mb-4">
+            <h2 className="ftco-heading-2">Experience</h2>
+            <ul className="list-unstyled">
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Adventure
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Hotel and Restaurant
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Beach
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Nature
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Camping
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Party
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="col-md pt-5 border-left">
+          <div className="ftco-footer-widget pt-md-5 mb-4">
+            <h2 className="ftco-heading-2">Have a Questions?</h2>
+            <div className="block-23 mb-3">
+              <ul>
+                <li>
+                  <span className="icon fa fa-map-marker" />
+                  <span className="text">
+                    203 Fake St. Mountain View, San Francisco, California, USA
+                  </span>
+                </li>
+                <li>
+                  <a href="#">
+                    <span className="icon fa fa-phone" />
+                    <span className="text">+2 392 3929 210</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <span className="icon fa fa-paper-plane" />
+                    <span className="text">info@yourdomain.com</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="row">
+        <div className="col-md-12 text-center">
+          <p>
+            {/* Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. */}
+            Copyright © All rights reserved | This template is made with{" "}
+            <i className="fa fa-heart" aria-hidden="true" /> by{" "}
+            <a href="https://colorlib.com" target="_blank">
+              Colorlib
+            </a>
+            {/* Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. */}
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+     <Script src="js/jquery.min.js"></Script>
+			<Script src="js/jquery-migrate-3.0.1.min.js"></Script>
+			<Script src="js/popper.min.js"></Script>
+			<Script src="js/bootstrap.min.js"></Script>
+			<Script src="js/jquery.easing.1.3.js"></Script>
+			<Script src="js/jquery.waypoints.min.js"></Script>
+			<Script src="js/jquery.stellar.min.js"></Script>
+			<Script src="js/owl.carousel.min.js"></Script>
+			<Script src="js/jquery.magnific-popup.min.js"></Script>
+			<Script src="js/jquery.animateNumber.min.js"></Script>
+			<Script src="js/bootstrap-datepicker.js"></Script>
+			<Script src="js/scrollax.min.js"></Script>
+			<Script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></Script>
+			<Script src="js/google-map.js"></Script>
+			<Script src="js/main.js"></Script>
+
+
+</>
+
+
+
+  );
+}

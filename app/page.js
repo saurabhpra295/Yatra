@@ -1,103 +1,1192 @@
-import Image from "next/image";
+"use client"
+
+import React, { useEffect } from "react";
+import Head from "next/head";
+import Script from "next/script";
+import Link from 'next/link';
 
 export default function Home() {
+  console.log('Home component rendering');
+  
+  useEffect(() => {
+    // Load Bootstrap JavaScript
+    if (typeof window !== 'undefined') {
+      import('bootstrap/dist/js/bootstrap.bundle.min.js').then(() => {
+        console.log('Bootstrap loaded successfully');
+      }).catch(err => {
+        console.error('Error loading Bootstrap:', err);
+      });
+    }
+  }, []);
+  
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <nav 
+        className="navbar navbar-expand-lg navbar-dark bg-dark"
+        id="ftco-navbar"
+        style={{position: 'relative', zIndex: 1000}}
+      >
+        <div className="container">
+          <Link className="navbar-brand" href="/">
+            Bhaarat Travels <span className="text-muted">connecting people</span>
+          </Link>
+          <button
+            className="navbar-toggler d-lg-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#ftco-nav"
+            aria-controls="ftco-nav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
+            <span className="oi oi-menu" /> Menu
+          </button>
+          <div className="navbar-collapse show" id="ftco-nav" style={{display: 'flex !important'}}>
+            <ul className="navbar-nav ms-auto">
+              <li className="nav-item">
+                <Link href="/" className="nav-link active">
+                  Home
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link href="/about" className="nav-link">
+                  About
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link href="/destination" className="nav-link">
+                  Destination
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link href="/hotel" className="nav-link">
+                  Hotel
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link href="/blog" className="nav-link">
+                  Blog
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link href="/contact" className="nav-link">
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+  {/* END nav */}
+  <div
+    className="hero-wrap js-fullheight"
+    style={{ backgroundImage: 'url("images/bg_5.jpg")' }}
+  >
+    <div className="overlay" />
+    <div className="container">
+      <div
+        className="row no-gutters slider-text js-fullheight align-items-center"
+        data-scrollax-parent="true"
+      >
+        <div className="col-md-7 ftco-animate">
+          <span className="subheading">Welcome to Bhaarat Travels</span>
+          <h1 className="mb-4">Discover Your Favorite Place with Us</h1>
+          <p className="caps">
+            Travel to the any corner of the world, without going around in
+            circles
+          </p>
+        </div>
+        <a
+          href="https://vimeo.com/45830194"
+          className="icon-video popup-vimeo d-flex align-items-center justify-content-center mb-4"
+        >
+          <span className="fa fa-play" />
+        </a>
+      </div>
+    </div>
+  </div>
+  <section className="ftco-section ftco-no-pb ftco-no-pt">
+    <div className="container">
+      <div className="row">
+        <div className="col-md-12">
+          <div className="ftco-search d-flex justify-content-center">
+            <div className="row">
+              <div className="col-md-12 nav-link-wrap">
+                <div
+                  className="nav nav-pills text-center"
+                  id="v-pills-tab"
+                  role="tablist"
+                  aria-orientation="vertical"
+                >
+                  <a
+                    className="nav-link active mr-md-1"
+                    id="v-pills-1-tab"
+                    data-toggle="pill"
+                    href="#v-pills-1"
+                    role="tab"
+                    aria-controls="v-pills-1"
+                    aria-selected="true"
+                  >
+                    Search Tour
+                  </a>
+                  <a
+                    className="nav-link"
+                    id="v-pills-2-tab"
+                    data-toggle="pill"
+                    href="#v-pills-2"
+                    role="tab"
+                    aria-controls="v-pills-2"
+                    aria-selected="false"
+                  >
+                    Hotel
+                  </a>
+                </div>
+              </div>
+              <div className="col-md-12 tab-wrap">
+                <div className="tab-content" id="v-pills-tabContent">
+                  <div
+                    className="tab-pane fade show active"
+                    id="v-pills-1"
+                    role="tabpanel"
+                    aria-labelledby="v-pills-nextgen-tab"
+                  >
+                    <form action="#" className="search-property-1">
+                      <div className="row no-gutters">
+                        <div className="col-md d-flex">
+                          <div className="form-group p-4 border-0">
+                            <label htmlFor="#">Destination</label>
+                            <div className="form-field">
+                              <div className="icon">
+                                <span className="fa fa-search" />
+                              </div>
+                              <input
+                                type="text"
+                                className="form-control"
+                                placeholder="Search place"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div className="col-md d-flex">
+                          <div className="form-group p-4">
+                            <label htmlFor="#">Check-in date</label>
+                            <div className="form-field">
+                              <div className="icon">
+                                <span className="fa fa-calendar" />
+                              </div>
+                              <input
+                                type="text"
+                                className="form-control checkin_date"
+                                placeholder="Check In Date"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div className="col-md d-flex">
+                          <div className="form-group p-4">
+                            <label htmlFor="#">Check-out date</label>
+                            <div className="form-field">
+                              <div className="icon">
+                                <span className="fa fa-calendar" />
+                              </div>
+                              <input
+                                type="text"
+                                className="form-control checkout_date"
+                                placeholder="Check Out Date"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div className="col-md d-flex">
+                          <div className="form-group p-4">
+                            <label htmlFor="#">Price Limit</label>
+                            <div className="form-field">
+                              <div className="select-wrap">
+                                <div className="icon">
+                                  <span className="fa fa-chevron-down" />
+                                </div>
+                                <select name="" id="" className="form-control">
+                                  <option value="">$100</option>
+                                  <option value="">$10,000</option>
+                                  <option value="">$50,000</option>
+                                  <option value="">$100,000</option>
+                                  <option value="">$200,000</option>
+                                  <option value="">$300,000</option>
+                                  <option value="">$400,000</option>
+                                  <option value="">$500,000</option>
+                                  <option value="">$600,000</option>
+                                  <option value="">$700,000</option>
+                                  <option value="">$800,000</option>
+                                  <option value="">$900,000</option>
+                                  <option value="">$1,000,000</option>
+                                  <option value="">$2,000,000</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="col-md d-flex">
+                          <div className="form-group d-flex w-100 border-0">
+                            <div className="form-field w-100 align-items-center d-flex">
+                              <input
+                                type="submit"
+                                defaultValue="Search"
+                                className="align-self-stretch form-control btn btn-primary"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </form>
+                    <div id="package-results" className="mt-4" />
+                  </div>
+                  <div
+                    className="tab-pane fade"
+                    id="v-pills-2"
+                    role="tabpanel"
+                    aria-labelledby="v-pills-performance-tab"
+                  >
+                    <form action="#" className="search-property-1">
+                      <div className="row no-gutters">
+                        <div className="col-lg d-flex">
+                          <div className="form-group p-4 border-0">
+                            <label htmlFor="#">Destination</label>
+                            <div className="form-field">
+                              <div className="icon">
+                                <span className="fa fa-search" />
+                              </div>
+                              <input
+                                type="text"
+                                className="form-control"
+                                placeholder="Search place"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div className="col-lg d-flex">
+                          <div className="form-group p-4">
+                            <label htmlFor="#">Check-in date</label>
+                            <div className="form-field">
+                              <div className="icon">
+                                <span className="fa fa-calendar" />
+                              </div>
+                              <input
+                                type="text"
+                                className="form-control checkin_date"
+                                placeholder="Check In Date"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div className="col-lg d-flex">
+                          <div className="form-group p-4">
+                            <label htmlFor="#">Check-out date</label>
+                            <div className="form-field">
+                              <div className="icon">
+                                <span className="fa fa-calendar" />
+                              </div>
+                              <input
+                                type="text"
+                                className="form-control checkout_date"
+                                placeholder="Check Out Date"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div className="col-lg d-flex">
+                          <div className="form-group p-4">
+                            <label htmlFor="#">Price Limit</label>
+                            <div className="form-field">
+                              <div className="select-wrap">
+                                <div className="icon">
+                                  <span className="fa fa-chevron-down" />
+                                </div>
+                                <select name="" id="" className="form-control">
+                                  <option value="">$100</option>
+                                  <option value="">$10,000</option>
+                                  <option value="">$50,000</option>
+                                  <option value="">$100,000</option>
+                                  <option value="">$200,000</option>
+                                  <option value="">$300,000</option>
+                                  <option value="">$400,000</option>
+                                  <option value="">$500,000</option>
+                                  <option value="">$600,000</option>
+                                  <option value="">$700,000</option>
+                                  <option value="">$800,000</option>
+                                  <option value="">$900,000</option>
+                                  <option value="">$1,000,000</option>
+                                  <option value="">$2,000,000</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="col-lg d-flex">
+                          <div className="form-group d-flex w-100 border-0">
+                            <div className="form-field w-100 align-items-center d-flex">
+                              <input
+                                type="submit"
+                                defaultValue="Search"
+                                className="align-self-stretch form-control btn btn-primary p-0"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section className="ftco-section services-section">
+    <div className="container">
+      <div className="row d-flex">
+        <div className="col-md-6 order-md-last heading-section pl-md-5 ftco-animate d-flex align-items-center">
+          <div className="w-100">
+            <span className="subheading">
+              Welcome to Bhaarat travels
+              <h2 className="mb-4">It's time to start your adventure</h2>
+              <p>
+                A small river named Duden flows by their place and supplies it
+                with the necessary regelialia. It is a paradisematic country, in
+                which roasted parts of sentences fly into your mouth.
+              </p>
+              <p>
+                Far far away, behind the word mountains, far from the countries
+                Vokalia and Consonantia, there live the blind texts. Separated
+                they live in Bookmarksgrove right at the coast of the Semantics,
+                a large language ocean. A small river named Duden flows by their
+                place and supplies it with the necessary regelialia.
+              </p>
+              <p>
+                <a href="#" className="btn btn-primary py-3 px-4">
+                  Search Destination
+                </a>
+              </p>
+            </span>
+          </div>
+        </div>
+        <div className="col-md-6">
+          <div className="row">
+            <div className="col-md-12 col-lg-6 d-flex align-self-stretch ftco-animate">
+              <div
+                className="services services-1 color-1 d-block img"
+                style={{ backgroundImage: "url(images/services-1.jpg)" }}
+              >
+                <div className="icon d-flex align-items-center justify-content-center">
+                  <span className="flaticon-paragliding" />
+                </div>
+                <div className="media-body">
+                  <h3 className="heading mb-3">Activities</h3>
+                  <p>
+                    A small river named Duden flows by their place and supplies
+                    it with the necessary
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="col-md-12 col-lg-6 d-flex align-self-stretch ftco-animate">
+              <div
+                className="services services-1 color-2 d-block img"
+                style={{ backgroundImage: "url(images/services-2.jpg)" }}
+              >
+                <div className="icon d-flex align-items-center justify-content-center">
+                  <span className="flaticon-route" />
+                </div>
+                <div className="media-body">
+                  <h3 className="heading mb-3">Travel Arrangements</h3>
+                  <p>
+                    A small river named Duden flows by their place and supplies
+                    it with the necessary
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="col-md-12 col-lg-6 d-flex align-self-stretch ftco-animate">
+              <div
+                className="services services-1 color-3 d-block img"
+                style={{ backgroundImage: "url(images/services-3.jpg)" }}
+              >
+                <div className="icon d-flex align-items-center justify-content-center">
+                  <span className="flaticon-tour-guide" />
+                </div>
+                <div className="media-body">
+                  <h3 className="heading mb-3">Private Guide</h3>
+                  <p>
+                    A small river named Duden flows by their place and supplies
+                    it with the necessary
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="col-md-12 col-lg-6 d-flex align-self-stretch ftco-animate">
+              <div
+                className="services services-1 color-4 d-block img"
+                style={{ backgroundImage: "url(images/services-4.jpg)" }}
+              >
+                <div className="icon d-flex align-items-center justify-content-center">
+                  <span className="flaticon-map" />
+                </div>
+                <div className="media-body">
+                  <h3 className="heading mb-3">Location Manager</h3>
+                  <p>
+                    A small river named Duden flows by their place and supplies
+                    it with the necessary
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section className="ftco-section">
+    <div className="container">
+      <div className="row justify-content-center pb-4">
+        <div className="col-md-12 heading-section text-center ftco-animate">
+          <span className="subheading">Destination</span>
+          <h2 className="mb-4">Tour Destination</h2>
+        </div>
+      </div>
+      <div className="row">
+        <div className="col-md-4 ftco-animate">
+          <div className="project-wrap">
+            <a
+              href="#"
+              className="img"
+              style={{ backgroundImage: "url(images/destination-1.jpg)" }}
+            >
+              <span className="price">$550/person</span>
+            </a>
+            <div className="text p-4">
+              <span className="days">8 Days Tour</span>
+              <h3>
+                <a href="#">Banaue Rice Terraces</a>
+              </h3>
+              <p className="location">
+                <span className="fa fa-map-marker" /> Banaue, Ifugao,
+                Philippines
+              </p>
+              <ul>
+                <li>
+                  <span className="flaticon-shower" />2
+                </li>
+                <li>
+                  <span className="flaticon-king-size" />3
+                </li>
+                <li>
+                  <span className="flaticon-mountains" />
+                  Near Mountain
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4 ftco-animate">
+          <div className="project-wrap">
+            <a
+              href="#"
+              className="img"
+              style={{ backgroundImage: "url(images/destination-2.jpg)" }}
+            >
+              <span className="price">$550/person</span>
+            </a>
+            <div className="text p-4">
+              <span className="days">10 Days Tour</span>
+              <h3>
+                <a href="#">Banaue Rice Terraces</a>
+              </h3>
+              <p className="location">
+                <span className="fa fa-map-marker" /> Banaue, Ifugao,
+                Philippines
+              </p>
+              <ul>
+                <li>
+                  <span className="flaticon-shower" />2
+                </li>
+                <li>
+                  <span className="flaticon-king-size" />3
+                </li>
+                <li>
+                  <span className="flaticon-sun-umbrella" />
+                  Near Beach
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4 ftco-animate">
+          <div className="project-wrap">
+            <a
+              href="#"
+              className="img"
+              style={{ backgroundImage: "url(images/destination-3.jpg)" }}
+            >
+              <span className="price">$550/person</span>
+            </a>
+            <div className="text p-4">
+              <span className="days">7 Days Tour</span>
+              <h3>
+                <a href="#">Banaue Rice Terraces</a>
+              </h3>
+              <p className="location">
+                <span className="fa fa-map-marker" /> Banaue, Ifugao,
+                Philippines
+              </p>
+              <ul>
+                <li>
+                  <span className="flaticon-shower" />2
+                </li>
+                <li>
+                  <span className="flaticon-king-size" />3
+                </li>
+                <li>
+                  <span className="flaticon-sun-umbrella" />
+                  Near Beach
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4 ftco-animate">
+          <div className="project-wrap">
+            <a
+              href="#"
+              className="img"
+              style={{ backgroundImage: "url(images/destination-4.jpg)" }}
+            >
+              <span className="price">$550/person</span>
+            </a>
+            <div className="text p-4">
+              <span className="days">8 Days Tour</span>
+              <h3>
+                <a href="#">Banaue Rice Terraces</a>
+              </h3>
+              <p className="location">
+                <span className="fa fa-map-marker" /> Banaue, Ifugao,
+                Philippines
+              </p>
+              <ul>
+                <li>
+                  <span className="flaticon-shower" />2
+                </li>
+                <li>
+                  <span className="flaticon-king-size" />3
+                </li>
+                <li>
+                  <span className="flaticon-sun-umbrella" />
+                  Near Beach
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4 ftco-animate">
+          <div className="project-wrap">
+            <a
+              href="#"
+              className="img"
+              style={{ backgroundImage: "url(images/destination-5.jpg)" }}
+            >
+              <span className="price">$550/person</span>
+            </a>
+            <div className="text p-4">
+              <span className="days">10 Days Tour</span>
+              <h3>
+                <a href="#">Banaue Rice Terraces</a>
+              </h3>
+              <p className="location">
+                <span className="fa fa-map-marker" /> Banaue, Ifugao,
+                Philippines
+              </p>
+              <ul>
+                <li>
+                  <span className="flaticon-shower" />2
+                </li>
+                <li>
+                  <span className="flaticon-king-size" />3
+                </li>
+                <li>
+                  <span className="flaticon-sun-umbrella" />
+                  Near Beach
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4 ftco-animate">
+          <div className="project-wrap">
+            <a
+              href="#"
+              className="img"
+              style={{ backgroundImage: "url(images/destination-6.jpg)" }}
+            >
+              <span className="price">$550/person</span>
+            </a>
+            <div className="text p-4">
+              <span className="days">7 Days Tour</span>
+              <h3>
+                <a href="#">Banaue Rice Terraces</a>
+              </h3>
+              <p className="location">
+                <span className="fa fa-map-marker" /> Banaue, Ifugao,
+                Philippines
+              </p>
+              <ul>
+                <li>
+                  <span className="flaticon-shower" />2
+                </li>
+                <li>
+                  <span className="flaticon-king-size" />3
+                </li>
+                <li>
+                  <span className="flaticon-sun-umbrella" />
+                  Near Beach
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section
+    className="ftco-section ftco-about img"
+    style={{ backgroundImage: "url(images/bg_4.jpg)" }}
+  >
+    <div className="overlay" />
+    <div className="container py-md-5">
+      <div className="row py-md-5">
+        <div className="col-md d-flex align-items-center justify-content-center">
           <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="https://vimeo.com/45830194"
+            className="icon-video popup-vimeo d-flex align-items-center justify-content-center mb-4"
           >
-            Read our docs
+            <span className="fa fa-play" />
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
     </div>
+  </section>
+  <section className="ftco-section ftco-about ftco-no-pt img">
+    <div className="container">
+      <div className="row d-flex">
+        <div className="col-md-12 about-intro">
+          <div className="row">
+            <div className="col-md-6 d-flex align-items-stretch">
+              <div
+                className="img d-flex w-100 align-items-center justify-content-center"
+                style={{ backgroundImage: "url(images/about-1.jpg)" }}
+              ></div>
+            </div>
+            <div className="col-md-6 pl-md-5 py-5">
+              <div className="row justify-content-start pb-3">
+                <div className="col-md-12 heading-section ftco-animate">
+                  <span className="subheading">About Us</span>
+                  <h2 className="mb-4">
+                    Make Your Tour Memorable and Safe With Us
+                  </h2>
+                  <p>
+                    Far far away, behind the word mountains, far from the
+                    countries Vokalia and Consonantia, there live the blind
+                    texts. Separated they live in Bookmarksgrove right at the
+                    coast of the Semantics, a large language ocean.
+                  </p>
+                  <p>
+                    <a href="#" className="btn btn-primary">
+                      Book Your Destination
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section
+    className="ftco-section testimony-section bg-bottom"
+    style={{ backgroundImage: "url(images/bg_1.jpg)" }}
+  >
+    <div className="overlay" />
+    <div className="container">
+      <div className="row justify-content-center pb-4">
+        <div className="col-md-7 text-center heading-section heading-section-white ftco-animate">
+          <span className="subheading">Testimonial</span>
+          <h2 className="mb-4">Tourist Feedback</h2>
+        </div>
+      </div>
+      <div className="row ftco-animate">
+        <div className="col-md-12">
+          <div className="carousel-testimony owl-carousel">
+            <div className="item">
+              <div className="testimony-wrap py-4">
+                <div className="text">
+                  <p className="star">
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                  </p>
+                  <p className="mb-4">
+                    Far far away, behind the word mountains, far from the
+                    countries Vokalia and Consonantia, there live the blind
+                    texts.
+                  </p>
+                  <div className="d-flex align-items-center">
+                    <div
+                      className="user-img"
+                      style={{ backgroundImage: "url(images/person_1.jpg)" }}
+                    />
+                    <div className="pl-3">
+                      <p className="name">Roger Scott</p>
+                      <span className="position">Marketing Manager</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="item">
+              <div className="testimony-wrap py-4">
+                <div className="text">
+                  <p className="star">
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                  </p>
+                  <p className="mb-4">
+                    Far far away, behind the word mountains, far from the
+                    countries Vokalia and Consonantia, there live the blind
+                    texts.
+                  </p>
+                  <div className="d-flex align-items-center">
+                    <div
+                      className="user-img"
+                      style={{ backgroundImage: "url(images/person_2.jpg)" }}
+                    />
+                    <div className="pl-3">
+                      <p className="name">Roger Scott</p>
+                      <span className="position">Marketing Manager</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="item">
+              <div className="testimony-wrap py-4">
+                <div className="text">
+                  <p className="star">
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                  </p>
+                  <p className="mb-4">
+                    Far far away, behind the word mountains, far from the
+                    countries Vokalia and Consonantia, there live the blind
+                    texts.
+                  </p>
+                  <div className="d-flex align-items-center">
+                    <div
+                      className="user-img"
+                      style={{ backgroundImage: "url(images/person_3.jpg)" }}
+                    />
+                    <div className="pl-3">
+                      <p className="name">Roger Scott</p>
+                      <span className="position">Marketing Manager</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="item">
+              <div className="testimony-wrap py-4">
+                <div className="text">
+                  <p className="star">
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                  </p>
+                  <p className="mb-4">
+                    Far far away, behind the word mountains, far from the
+                    countries Vokalia and Consonantia, there live the blind
+                    texts.
+                  </p>
+                  <div className="d-flex align-items-center">
+                    <div
+                      className="user-img"
+                      style={{ backgroundImage: "url(images/person_1.jpg)" }}
+                    />
+                    <div className="pl-3">
+                      <p className="name">Roger Scott</p>
+                      <span className="position">Marketing Manager</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="item">
+              <div className="testimony-wrap py-4">
+                <div className="text">
+                  <p className="star">
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                    <span className="fa fa-star" />
+                  </p>
+                  <p className="mb-4">
+                    Far far away, behind the word mountains, far from the
+                    countries Vokalia and Consonantia, there live the blind
+                    texts.
+                  </p>
+                  <div className="d-flex align-items-center">
+                    <div
+                      className="user-img"
+                      style={{ backgroundImage: "url(images/person_2.jpg)" }}
+                    />
+                    <div className="pl-3">
+                      <p className="name">Roger Scott</p>
+                      <span className="position">Marketing Manager</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section className="ftco-section">
+    <div className="container">
+      <div className="row justify-content-center pb-4">
+        <div className="col-md-12 heading-section text-center ftco-animate">
+          <span className="subheading">Our Blog</span>
+          <h2 className="mb-4">Recent Post</h2>
+        </div>
+      </div>
+      <div className="row d-flex">
+        <div className="col-md-4 d-flex ftco-animate">
+          <div className="blog-entry justify-content-end">
+            <a
+              href="blog-single.html"
+              className="block-20"
+              style={{ backgroundImage: 'url("images/image_1.jpg")' }}
+            ></a>
+            <div className="text">
+              <div className="d-flex align-items-center mb-4 topp">
+                <div className="one">
+                  <span className="day">11</span>
+                </div>
+                <div className="two">
+                  <span className="yr">2020</span>
+                  <span className="mos">September</span>
+                </div>
+              </div>
+              <h3 className="heading">
+                <a href="#">Most Popular Place In This World</a>
+              </h3>
+              {/* <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p> */}
+              <p>
+                <a href="#" className="btn btn-primary">
+                  Read more
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4 d-flex ftco-animate">
+          <div className="blog-entry justify-content-end">
+            <a
+              href="blog-single.html"
+              className="block-20"
+              style={{ backgroundImage: 'url("images/image_2.jpg")' }}
+            ></a>
+            <div className="text">
+              <div className="d-flex align-items-center mb-4 topp">
+                <div className="one">
+                  <span className="day">11</span>
+                </div>
+                <div className="two">
+                  <span className="yr">2020</span>
+                  <span className="mos">September</span>
+                </div>
+              </div>
+              <h3 className="heading">
+                <a href="#">Most Popular Place In This World</a>
+              </h3>
+              {/* <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p> */}
+              <p>
+                <a href="#" className="btn btn-primary">
+                  Read more
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4 d-flex ftco-animate">
+          <div className="blog-entry">
+            <a
+              href="blog-single.html"
+              className="block-20"
+              style={{ backgroundImage: 'url("images/image_3.jpg")' }}
+            ></a>
+            <div className="text">
+              <div className="d-flex align-items-center mb-4 topp">
+                <div className="one">
+                  <span className="day">11</span>
+                </div>
+                <div className="two">
+                  <span className="yr">2020</span>
+                  <span className="mos">September</span>
+                </div>
+              </div>
+              <h3 className="heading">
+                <a href="#">Most Popular Place In This World</a>
+              </h3>
+              {/* <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p> */}
+              <p>
+                <a href="#" className="btn btn-primary">
+                  Read more
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section className="ftco-intro ftco-section ftco-no-pt">
+    <div className="container">
+      <div className="row justify-content-center">
+        <div className="col-md-12 text-center">
+          <div
+            className="img"
+            style={{ backgroundImage: "url(images/bg_2.jpg)" }}
+          >
+            <div className="overlay" />
+            <h2>We Are Pacific A Travel Agency</h2>
+            <p>
+              We can manage your dream building A small river named Duden flows
+              by their place
+            </p>
+            <p className="mb-0">
+              <a href="#" className="btn btn-primary px-4 py-3">
+                Ask For A Quote
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer
+    className="ftco-footer bg-bottom ftco-no-pt"
+    style={{ backgroundImage: "url(images/bg_3.jpg)" }}
+  >
+    <div className="container">
+      <div className="row mb-5">
+        <div className="col-md pt-5">
+          <div className="ftco-footer-widget pt-md-5 mb-4">
+            <h2 className="ftco-heading-2">About</h2>
+            <p>
+              Far far away, behind the word mountains, far from the countries
+              Vokalia and Consonantia, there live the blind texts.
+            </p>
+            <ul className="ftco-footer-social list-unstyled float-md-left float-lft">
+              <li className="ftco-animate">
+                <a href="#">
+                  <span className="fa fa-twitter" />
+                </a>
+              </li>
+              <li className="ftco-animate">
+                <a href="#">
+                  <span className="fa fa-facebook" />
+                </a>
+              </li>
+              <li className="ftco-animate">
+                <a href="#">
+                  <span className="fa fa-instagram" />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="col-md pt-5 border-left">
+          <div className="ftco-footer-widget pt-md-5 mb-4 ml-md-5">
+            <h2 className="ftco-heading-2">Infromation</h2>
+            <ul className="list-unstyled">
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Online Enquiry
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  General Enquiries
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Booking Conditions
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Privacy and Policy
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Refund Policy
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Call Us
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="col-md pt-5 border-left">
+          <div className="ftco-footer-widget pt-md-5 mb-4">
+            <h2 className="ftco-heading-2">Experience</h2>
+            <ul className="list-unstyled">
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Adventure
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Hotel and Restaurant
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Beach
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Nature
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Camping
+                </a>
+              </li>
+              <li>
+                <a href="#" className="py-2 d-block">
+                  Party
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="col-md pt-5 border-left">
+          <div className="ftco-footer-widget pt-md-5 mb-4">
+            <h2 className="ftco-heading-2">Have a Questions?</h2>
+            <div className="block-23 mb-3">
+              <ul>
+                <li>
+                  <span className="icon fa fa-map-marker" />
+                  <span className="text">
+                    203 Fake St. Mountain View, San Francisco, California, USA
+                  </span>
+                </li>
+                <li>
+                  <a href="#">
+                    <span className="icon fa fa-phone" />
+                    <span className="text">+2 392 3929 210</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <span className="icon fa fa-paper-plane" />
+                    <span className="text">info@yourdomain.com</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="row">
+        <div className="col-md-12 text-center">
+          <p>
+            {/* Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. */}
+            Copyright © All rights reserved | This template is made with{" "}
+            <i className="fa fa-heart" aria-hidden="true" /> by{" "}
+            <a href="https://colorlib.com" target="_blank">
+              Colorlib
+            </a>
+            {/* Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. */}
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+{/* loader */}
+  <div id="ftco-loader" className="show fullscreen">
+  <svg className="circular" width="48px" height="48px">
+    <circle
+      className="path-bg"
+      cx={24}
+      cy={24}
+      r={22}
+      fill="none"
+      strokeWidth={4}
+      stroke="#eeeeee"
+    />
+    <circle
+      className="path"
+      cx={24}
+      cy={24}
+      r={22}
+      fill="none"
+      strokeWidth={4}
+      strokeMiterlimit={10}
+      stroke="#F96D00"
+    />
+  </svg>
+</div>
+
+
+
+<Script src="js/jquery.min.js"></Script>
+			<Script src="js/jquery-migrate-3.0.1.min.js"></Script>
+			<Script src="js/popper.min.js"></Script>
+			<Script src="js/bootstrap.min.js"></Script>
+			<Script src="js/jquery.easing.1.3.js"></Script>
+			<Script src="js/jquery.waypoints.min.js"></Script>
+			<Script src="js/jquery.stellar.min.js"></Script>
+			<Script src="js/owl.carousel.min.js"></Script>
+			<Script src="js/jquery.magnific-popup.min.js"></Script>
+			<Script src="js/jquery.animateNumber.min.js"></Script>
+			<Script src="js/bootstrap-datepicker.js"></Script>
+			<Script src="js/scrollax.min.js"></Script>
+			<Script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></Script>
+			<Script src="js/google-map.js"></Script>
+			<Script src="js/main.js"></Script>
+    </>
   );
 }

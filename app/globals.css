@@ -1,9 +1,14 @@
 @import "tailwindcss";
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
+
 
 @theme inline {
   --color-background: var(--background);
@@ -23,4 +28,92 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Add this to ensure navigation is visible and looks clean */
+@media (min-width: 992px) {
+  .navbar-collapse {
+    display: flex !important;
+  }
+  
+  .navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+  }
+  
+  .navbar-toggler {
+    display: none !important;
+  }
+  
+  /* Force navigation to be visible on desktop */
+  .navbar-collapse.show {
+    display: flex !important;
+  }
+  
+  /* Override any Bootstrap collapse behavior on desktop */
+  .collapse:not(.show) {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    display: none !important;
+  }
+  
+  .navbar-collapse.show {
+    display: flex !important;
+  }
+  
+  .navbar-nav {
+    flex-direction: column !important;
+  }
+  
+  .navbar-toggler {
+    display: block !important;
+  }
+}
+
+/* Ensure proper spacing and styling */
+.navbar-nav .nav-link {
+  padding: 0.5rem 1rem !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  transition: color 0.15s ease-in-out;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+  color: rgba(255, 255, 255, 1) !important;
+}
+
+.navbar-nav .nav-link.active {
+  color: rgba(255, 255, 255, 1) !important;
+}
+
+.navbar-brand {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 1) !important;
+}
+
+.navbar-brand:hover {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Force navigation visibility */
+.navbar-nav {
+  display: flex !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.nav-item {
+  display: block !important;
+}
+
+/* Override Bootstrap's collapse behavior on desktop */
+@media (min-width: 992px) {
+  .navbar-collapse:not(.show) {
+    display: flex !important;
+  }
 }
